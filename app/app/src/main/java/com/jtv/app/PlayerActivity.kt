@@ -31,7 +31,16 @@ class PlayerActivity : AppCompatActivity() {
         setContentView(R.layout.activity_player)
         playerView = findViewById(R.id.playerView)
         titleView = findViewById(R.id.channelTitle)
-        findViewById<TextView>(R.id.btnBack).setOnClickListener { finish() }
+        val btnBack = findViewById<TextView>(R.id.btnBack)
+        btnBack.setOnClickListener { finish() }
+
+        // Nut Thoat + ten kenh an/hien cung controller cua PlayerView
+        playerView.setControllerVisibilityListener(
+            PlayerView.ControllerVisibilityListener { visibility ->
+                btnBack.visibility = visibility
+                titleView.visibility = visibility
+            }
+        )
 
         channels = intent.getParcelableArrayListExtra(EXTRA_LIST) ?: arrayListOf()
         index = intent.getIntExtra(EXTRA_INDEX, 0).coerceIn(0, maxOf(0, channels.size - 1))

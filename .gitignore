@@ -19,3 +19,10 @@ Thumbs.db
 # source APKs (large, copyrighted) - keep local
 Base TV/
 shots/
+
+# build output + test screenshots
+release/
+t_*.png
+*_out.txt
+retest_out.txt
+vtv_report.txt
