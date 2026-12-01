@@ -20,8 +20,9 @@ Thumbs.db
 Base TV/
 shots/
 
-# build output + test screenshots
+# build output + test screenshots / temp
 release/
+TMP/
 t_*.png
 *_out.txt
 retest_out.txt
