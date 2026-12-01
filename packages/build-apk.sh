@@ -9,6 +9,13 @@ APP_DIR="$ROOT/app"
 OUT_DIR="$ROOT/release"
 JDK17="/c/Program Files/Eclipse Adoptium/jdk-17"
 
+# doc version tu version.json -> dat ten J-tv-<version>.apk
+VER_FILE="$ROOT/version.json"
+VERSION="$(grep -oE '"version"[[:space:]]*:[[:space:]]*"[^"]+"' "$VER_FILE" | grep -oE '[0-9][^"]*')"
+if [ -z "$VERSION" ]; then
+  echo "khong doc duoc version tu $VER_FILE"; exit 1
+fi
+
 mkdir -p "$OUT_DIR"
 
 if [ -d "$JDK17" ]; then
@@ -21,13 +28,10 @@ case "$VARIANT" in
   *) echo "variant khong hop le: $VARIANT (debug|release)"; exit 1 ;;
 esac
 
-echo "[build] variant=$VARIANT  JAVA_HOME=${JAVA_HOME:-he-thong}"
+echo "[build] variant=$VARIANT  version=$VERSION  JAVA_HOME=${JAVA_HOME:-he-thong}"
 ( cd "$APP_DIR" && ./gradlew "$TASK" )
 
-STAMP="$(date +%Y%m%d-%H%M%S)"
-DEST="$OUT_DIR/jtv-$VARIANT-$STAMP.apk"
+DEST="$OUT_DIR/J-tv-$VERSION.apk"
 cp "$SRC" "$DEST"
-cp "$SRC" "$OUT_DIR/jtv-$VARIANT-latest.apk"
 
 echo "[ok] APK -> $DEST"
-echo "[ok] copy -> $OUT_DIR/jtv-$VARIANT-latest.apk"
